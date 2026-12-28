@@ -1,8 +1,8 @@
 name: Flutter Multi-Platform Build Master
 
 env:
-  # 使用 master 分支，不需要指定固定版本
-  FLUTTER_CHANNEL: 'master'
+  # 使用 stable 分支，更可靠
+  FLUTTER_CHANNEL: 'stable'
 
 on:
   # 手动触发
@@ -63,21 +63,21 @@ jobs:
 
     steps:
       - name: 📦 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: ☕ 配置 Java 环境
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
           cache: 'gradle'
 
-      - name: 🐦 安装 Flutter (Master)
-        uses: subosito/flutter-action@v2
+      - name: 🐦 安装 Flutter (Stable)
+        uses: subosito/flutter-action@v3
         with:
-          channel: master
+          channel: 'stable'
           cache: true
 
       - name: 📝 Inject fallback
@@ -154,14 +154,14 @@ jobs:
 
     steps:
       - name: 📦 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - name: 🐦 安装 Flutter (Master)
-        uses: subosito/flutter-action@v2
+      - name: 🐦 安装 Flutter (Stable)
+        uses: subosito/flutter-action@v3
         with:
-          channel: master
+          channel: 'stable'
           cache: true
 
       - name: 📝 Inject fallback
@@ -234,14 +234,14 @@ jobs:
 
     steps:
       - name: 📦 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - name: 🐦 安装 Flutter (Master)
-        uses: subosito/flutter-action@v2
+      - name: 🐦 安装 Flutter (Stable)
+        uses: subosito/flutter-action@v3
         with:
-          channel: master
+          channel: 'stable'
           cache: true
 
       - name: 📝 Inject fallback
@@ -305,26 +305,25 @@ jobs:
 
     steps:
       - name: 📦 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: 🔧 安装最新 CMake
         uses: lukka/get-cmake@latest
 
-      - name: 🐦 安装 Flutter (Master)
-        uses: subosito/flutter-action@v2
+      - name: 🐦 安装 Flutter (Stable)
+        uses: subosito/flutter-action@v3
         with:
-          channel: master
+          channel: 'stable'
           cache: true
 
       - name: 📝 Inject fallback
-        shell: bash
+        shell: pwsh
         run: |
           mkdir -p lib/secrets
-          cat > lib/secrets/fallback.dart <<'EOF'
-          const String siliconflowFallbackKey = '${{ secrets.SILICONFLOW_KEY }}';
-          EOF
+          $content = "const String siliconflowFallbackKey = '${{ secrets.SILICONFLOW_KEY }}';"
+          Set-Content -Path "lib/secrets/fallback.dart" -Value $content
 
       - name: 🔧 获取依赖
         run: flutter pub get
@@ -359,7 +358,7 @@ jobs:
         shell: pwsh
         run: |
           # 语言文件检测（中文语言包在部分 Runner 缺失，避免编译失败）
-          $zhLangCompiler = "C:\\Program Files (x86)\\Inno Setup 6\\Languages\\ChineseSimplified.isl"
+          $zhLangCompiler = "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl"
           $zhLangLocalDir = Join-Path (Get-Location) "Languages"
           $zhLangLocal = Join-Path $zhLangLocalDir "ChineseSimplified.isl"
           $languagesBlock = $null
@@ -381,7 +380,7 @@ jobs:
                 Write-Host "✅ 已下载中文语言文件: $zhLangLocal"
                 $languagesBlock = @"
           [Languages]
-          Name: "chinesesimplified"; MessagesFile: "$zhLangLocal"
+          Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
           Name: "english"; MessagesFile: "compiler:Default.isl"
           "@
               }
@@ -475,7 +474,7 @@ jobs:
 
     steps:
       - name: 📦 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -490,10 +489,10 @@ jobs:
             rpm patchelf libfuse2 file \
             libkeybinder-3.0-dev libayatana-appindicator3-dev
 
-      - name: 🐦 安装 Flutter (Master)
-        uses: subosito/flutter-action@v2
+      - name: 🐦 安装 Flutter (Stable)
+        uses: subosito/flutter-action@v3
         with:
-          channel: master
+          channel: 'stable'
           cache: true
 
       - name: 📝 Inject fallback
@@ -695,7 +694,7 @@ jobs:
           name: Linux-tar.gz
           path: Kelivo_linux_*.tar.gz
 
-      - name: 📤 上传构建产物 (AppImage)
+      - name: 📤 上上传构建产物 (AppImage)
         uses: actions/upload-artifact@v4
         with:
           name: Linux-AppImage
