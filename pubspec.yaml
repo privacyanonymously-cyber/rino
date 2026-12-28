@@ -59,7 +59,8 @@ dependencies:
   share_plus: ^12.0.2
   pretty_qr_code: ^3.5.0
   mobile_scanner: ^7.0.1
-  mcp_client: ^0.1.0
+  mcp_client:
+    path: ./dependencies/mcp_client
   flutter_highlight: ^0.7.0
   highlight: ^0.7.0
   re_editor: ^0.1.0
